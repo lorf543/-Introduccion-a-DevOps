@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraPiña — Piñas tropicales directas a Europa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-pale: #FDF5DC;
+    --green-deep: #1A3A2A;
+    --green-mid: #2E5C3E;
+    --green-bright: #4D9E6A;
+    --cream: #FAF6EC;
+    --dark: #0F1E14;
+    --text: #2A3D30;
+    --text-muted: #6B7C6E;
+    --white: #FFFFFF;
+    --border: rgba(201, 168, 76, 0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 6%;
+    background: rgba(15, 30, 20, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); font-size: 0.9rem; font-weight: 400;
+    text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex; align-items: center;
+    padding: 7rem 6% 4rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 75% 50%, rgba(77,158,106,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--gold-light); text-transform: uppercase;
+    margin-bottom: 1.8rem;
+  }
+  .hero-badge::before { content: "🌿"; font-size: 0.9rem; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+  .hero p {
+    font-size: 1.1rem; font-weight: 300; line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.85rem 2.2rem;
+    border-radius: 2rem;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 0.85rem 2.2rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    font-size: 0.95rem; font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    font-size: clamp(12rem, 22vw, 20rem); line-height: 1;
+    opacity: 0.12; user-select: none;
+    animation: floatPineapple 6s ease-in-out infinite;
+  }
+  @keyframes floatPineapple {
+    0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+    50% { transform: translateY(-53%) rotate(3deg); }
+  }
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 6%;
+    display: flex; gap: 2.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold-light);
+    display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem; font-weight: 400; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.3rem;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 6%; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--green-bright);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--green-deep);
+    margin-bottom: 1.25rem;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.75;
+    color: var(--text-muted); max-width: 540px;
+  }
+
+  /* ── ORIGINS ── */
+  .origins { background: var(--white); }
+  .origins-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3.5rem;
+  }
+  .origin-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+  .origin-card {
+    display: flex; align-items: flex-start; gap: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--cream);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .origin-card:hover { transform: translateX(6px); box-shadow: -4px 4px 0 rgba(201,168,76,0.15); }
+  .origin-flag { font-size: 2.2rem; flex-shrink: 0; margin-top: 2px; }
+  .origin-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--green-deep);
+    margin-bottom: 0.3rem;
+  }
+  .origin-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+  .origins-map {
+    background: var(--green-deep);
+    border-radius: 24px;
+    padding: 3rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .origins-map::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(77,158,106,0.2) 0%, transparent 70%);
+  }
+  .map-emoji { font-size: 8rem; display: block; margin-bottom: 1rem; position: relative; z-index: 1; }
+  .map-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--gold-light);
+    position: relative; z-index: 1;
+    margin-bottom: 0.5rem;
+  }
+  .map-sub { font-size: 0.85rem; color: rgba(255,255,255,0.5); position: relative; z-index:1; }
+  .route-line {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; margin-top: 1.5rem; position: relative; z-index: 1;
+  }
+  .route-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .route-dash { flex: 1; height: 1px; border-top: 2px dashed rgba(201,168,76,0.4); max-width: 80px; }
+  .route-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--cream); }
+  .products-intro { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,58,42,0.12); }
+  .product-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+    position: relative;
+  }
+  .product-img.gold { background: linear-gradient(135deg, #FDF5DC, #F0D080); }
+  .product-img.green { background: linear-gradient(135deg, #E8F5EC, #B8DFC4); }
+  .product-img.amber { background: linear-gradient(135deg, #FFF1DC, #FFCF7A); }
+  .product-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--green-deep); color: var(--gold-light);
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.3rem 0.75rem; border-radius: 2rem;
+    text-transform: uppercase;
+  }
+  .product-body { padding: 1.5rem 1.75rem; }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--green-deep);
+    margin-bottom: 0.4rem;
+  }
+  .product-origin { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .product-desc { font-size: 0.88rem; line-height: 1.65; color: var(--text); margin-bottom: 1.25rem; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--gold);
+  }
+  .product-price span { font-size: 0.8rem; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .product-btn {
+    background: var(--green-mid); color: var(--white);
+    padding: 0.5rem 1.25rem; border-radius: 2rem;
+    font-size: 0.82rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+  .product-btn:hover { background: var(--green-deep); }
+
+  /* ── WHY ── */
+  .why { background: var(--green-deep); }
+  .why .section-title { color: var(--white); }
+  .why .section-label { color: var(--green-bright); }
+  .why .section-subtitle { color: rgba(255,255,255,0.55); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .why-card {
+    padding: 2rem 1.75rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.04);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .why-card:hover { background: rgba(201,168,76,0.07); border-color: rgba(201,168,76,0.4); }
+  .why-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--gold-light);
+    margin-bottom: 0.65rem;
+  }
+  .why-text { font-size: 0.87rem; line-height: 1.7; color: rgba(255,255,255,0.55); }
+
+  /* ── PROCESS ── */
+  .process { background: var(--cream); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 0; margin-top: 3.5rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 3rem; left: 10%; right: 10%; height: 2px;
+    background: linear-gradient(to right, var(--green-bright), var(--gold), var(--green-bright));
+    z-index: 0;
+  }
+  .step { text-align: center; position: relative; z-index: 1; padding: 0 0.5rem; }
+  .step-num {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--gold); color: var(--dark);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin: 0 auto 1.25rem;
+    border: 3px solid var(--cream);
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .step-title { font-size: 0.9rem; font-weight: 500; color: var(--green-deep); margin-bottom: 0.4rem; }
+  .step-text { font-size: 0.78rem; line-height: 1.65; color: var(--text-muted); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    padding: 2rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--cream);
+  }
+  .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+  .testi-text {
+    font-size: 0.92rem; line-height: 1.75; color: var(--text);
+    font-style: italic; margin-bottom: 1.5rem;
+  }
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--green-mid); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 500; font-size: 0.9rem; flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.88rem; font-weight: 500; color: var(--green-deep); }
+  .testi-role { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--gold);
+    padding: 5rem 6%;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: '🍍🍍🍍🍍🍍🍍🍍🍍🍍🍍🍍🍍🍍🍍🍍🍍';
+    position: absolute; bottom: -10px; left: 0; right: 0;
+    font-size: 5rem; opacity: 0.08; white-space: nowrap;
+    letter-spacing: 0.5rem; user-select: none;
+  }
+  .cta-band h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+    color: var(--dark); margin-bottom: 1rem; position: relative;
+  }
+  .cta-band p { font-size: 1.1rem; color: rgba(15,30,20,0.65); margin-bottom: 2.5rem; position: relative; }
+  .cta-form {
+    display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+    position: relative;
+  }
+  .cta-input {
+    padding: 0.9rem 1.5rem; border-radius: 2rem;
+    border: none; background: rgba(15,30,20,0.1);
+    font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+    color: var(--dark); width: 280px;
+    outline: none;
+  }
+  .cta-input::placeholder { color: rgba(15,30,20,0.5); }
+  .cta-submit {
+    background: var(--green-deep); color: var(--white);
+    padding: 0.9rem 2rem; border-radius: 2rem;
+    border: none; cursor: pointer;
+    font-size: 0.95rem; font-weight: 500; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.02em; transition: background 0.2s;
+  }
+  .cta-submit:hover { background: var(--dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 4rem 6% 2rem;
+    color: rgba(255,255,255,0.55);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--gold-light); margin-bottom: 1rem;
+  }
+  .footer-tagline { font-size: 0.88rem; line-height: 1.7; max-width: 240px; }
+  .footer-col h4 {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.3);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col a {
+    display: block; font-size: 0.88rem; color: rgba(255,255,255,0.55);
+    text-decoration: none; margin-bottom: 0.65rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 1.75rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.8rem;
+  }
+  .footer-flags { display: flex; gap: 0.5rem; font-size: 1.2rem; }
+
+  /* ── ANIM ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.7s ease backwards;
+  }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .origins-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { display: none; }
+  }
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aura<span>Piña</span></div>
+  <ul class="nav-links">
+    <li><a href="#origenes">Orígenes</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Solicitar cotización</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Importación directa · Certificado Global GAP</div>
+    <h1>La piña tropical<em>en el corazón de Europa</em></h1>
+    <p>Llevamos las piñas más dulces de Costa Rica, Colombia y República Dominicana directamente a distribuidores, supermercados y restaurantes europeos. Frescura garantizada, trazabilidad total.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Ver catálogo</a>
+      <a href="#proceso" class="btn-outline">¿Cómo funciona?</a>
+    </div>
+  </div>
+  <div class="hero-visual">🍍</div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">12+</span>
+      <span class="stat-label">Países destino</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Orígenes premium</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">72h</span>
+      <span class="stat-label">Granja → almacén</span>
+    </div>
+  </div>
+</section>
+
+<!-- ORÍGENES -->
+<section class="origins" id="origenes">
+  <div class="section-label">Nuestras fuentes</div>
+  <div class="section-title">Del trópico a tu almacén</div>
+  <p class="section-subtitle">Seleccionamos cuidadosamente socios agrícolas en tres países latinoamericanos, garantizando las mejores condiciones de cultivo y estándares de exportación europeos.</p>
+  <div class="origins-grid">
+    <div class="origin-cards">
+      <div class="origin-card">
+        <div class="origin-flag">🇨🇷</div>
+        <div>
+          <div class="origin-name">Costa Rica — MD2 Gold</div>
+          <div class="origin-desc">La variedad MD2, conocida como "Gold Extra Sweet", se cultiva en las llanuras volcánicas de Puntarenas. Alta en azúcar, baja acidez, pulpa amarilla intensa. Ideal para mercados premium europeos.</div>
+        </div>
+      </div>
+      <div class="origin-card">
+        <div class="origin-flag">🇨🇴</div>
+        <div>
+          <div class="origin-name">Colombia — Perolera & MD2</div>
+          <div class="origin-desc">Cultivada en los valles del departamento de Santander. La variedad Perolera tiene una acidez balanceada perfecta para la industria alimentaria y los mercados francés e italiano.</div>
+        </div>
+      </div>
+      <div class="origin-card">
+        <div class="origin-flag">🇩🇴</div>
+        <div>
+          <div class="origin-name">República Dominicana — Cabezona</div>
+          <div class="origin-desc">Nuestra fuente caribeña produce piñas de calibre jumbo con una fragancia excepcional. Muy demandada en los mercados de España, Portugal y Países Bajos.</div>
+        </div>
+      </div>
+    </div>
+    <div class="origins-map">
+      <span class="map-emoji">🌍</span>
+      <div class="map-text">3 orígenes · 1 destino</div>
+      <div class="map-sub">Latinoamérica → Europa</div>
+      <div class="route-line">
+        <div class="route-dot"></div>
+        <div class="route-dash"></div>
+        <span class="route-label">Atlántico</span>
+        <div class="route-dash"></div>
+        <div class="route-dot" style="background: var(--green-bright);"></div>
+      </div>
+      <p style="color: rgba(255,255,255,0.35); font-size: 0.78rem; margin-top: 2rem; line-height: 1.7;">Rotterdam · Barcelona · Hamburgo<br>Lisboa · Le Havre · Génova</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="products" id="productos">
+  <div class="products-intro">
+    <div>
+      <div class="section-label">Catálogo</div>
+      <div class="section-title">Variedades disponibles</div>
+    </div>
+    <p class="section-subtitle" style="font-size: 0.9rem;">Disponibilidad todo el año. Pedido mínimo: 1 pallet (1.2 tn). Precios CFR puertos europeos.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img gold">
+        🍍
+        <div class="product-badge">Más vendida</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">MD2 Gold Extra Sweet</div>
+        <div class="product-origin">🇨🇷 Costa Rica · Calibre 5–8</div>
+        <p class="product-desc">La reina del mercado europeo. Pulpa firme y aromática, corona verde vibrante. Certificación Global GAP y GRASP. Ideal para retail premium y cadenas de supermercados.</p>
+        <div class="product-footer">
+          <div class="product-price">€0,48 <span>/ kg CFR</span></div>
+          <a href="#contacto" class="product-btn">Cotizar</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img green">
+        🍍
+        <div class="product-badge">Orgánica</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Perolera Orgánica</div>
+        <div class="product-origin">🇨🇴 Colombia · Calibre 6–10</div>
+        <p class="product-desc">Cultivada sin agroquímicos, certificación EU Organic. Sabor equilibrado entre dulce y ácido, perfecta para la industria de jugos, smoothies y restauración gourmet.</p>
+        <div class="product-footer">
+          <div class="product-price">€0,62 <span>/ kg CFR</span></div>
+          <a href="#contacto" class="product-btn">Cotizar</a>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img amber">
+        🍍
+        <div class="product-badge">Jumbo</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Caribeña Jumbo</div>
+        <div class="product-origin">🇩🇴 Rep. Dom. · Calibre 3–5</div>
+        <p class="product-desc">Fruto de gran tamaño (1,8–2,5 kg), aroma tropical intenso. Muy popular en los mercados ibéricos y del sur de Europa. Excelente relación calidad-precio para distribuidores mayoristas.</p>
+        <div class="product-footer">
+          <div class="product-price">€0,41 <span>/ kg CFR</span></div>
+          <a href="#contacto" class="product-btn">Cotizar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="section-label">Por qué elegirnos</div>
+  <div class="section-title">Compromiso en cada piña</div>
+  <p class="section-subtitle">Más de 10 años conectando productores latinoamericanos con el mercado europeo con estándares de clase mundial.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🌱</span>
+      <div class="why-title">Trazabilidad total</div>
+      <p class="why-text">Desde la parcela hasta el almacén, cada caja lleva código QR con datos del productor, fecha de cosecha y ruta de transporte.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">❄️</span>
+      <div class="why-title">Cadena de frío ininterrumpida</div>
+      <p class="why-text">Contenedores refrigerados a 8–10°C durante toda la travesía atlántica. Tiempo promedio granja → puerto europeo: 14–18 días.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">📋</span>
+      <div class="why-title">Cumplimiento regulatorio</div>
+      <p class="why-text">Todos los envíos cumplen con el Reglamento (CE) 543/2011 sobre normas de comercialización. Fitosanitarios al día, sin contratiempos aduaneros.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Precios estables</div>
+      <p class="why-text">Ofrecemos contratos de suministro anual con precios fijos para eliminar la volatilidad del mercado spot y facilitar la planificación de tu negocio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process" id="proceso">
+  <div style="text-align: center;">
+    <div class="section-label">El proceso</div>
+    <div class="section-title">De la granja a tu negocio</div>
+    <p class="section-subtitle" style="margin: 0 auto;">Un flujo logístico diseñado para garantizar frescura y minimizar tiempos de entrega desde el primer pedido.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon">📝</div>
+      <div class="step-title">Cotización</div>
+      <p class="step-text">Envías tus requerimientos de volumen, variedad y fecha. Recibes propuesta en 24 h.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon">🌾</div>
+      <div class="step-title">Cosecha selectiva</div>
+      <p class="step-text">Coordinamos la cosecha con el productor según tu ventana de entrega deseada.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon">📦</div>
+      <div class="step-title">Empaque y control</div>
+      <p class="step-text">Clasificación, calibrado y embalaje en instalaciones certificadas GlobalG.A.P.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-icon">🚢</div>
+      <div class="step-title">Transporte marítimo</div>
+      <p class="step-text">Contenedores reefer desde puertos de Limón, Cartagena o Santo Domingo hacia Rotterdam, Barcelona, Hamburgo y más.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-icon">🏪</div>
+      <div class="step-title">Entrega en destino</div>
+      <p class="step-text">Despacho aduanero incluido. Entregamos en tu almacén o punto logístico europeo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Clientes</div>
+  <div class="section-title">Lo que dicen nuestros socios</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Llevamos tres años trabajando con AuraPiña y la calidad de la MD2 es extraordinariamente consistente. Nunca hemos tenido un rechazo en aduana y el servicio postventa es excelente."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">HV</div>
+        <div>
+          <div class="testi-name">Hans Van der Berg</div>
+          <div class="testi-role">Director de Compras · FreshMart BV, Países Bajos</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"La piña orgánica colombiana tiene un perfil de sabor que nuestros clientes adoran. Ideal para la carta de temporada. La logística es impecable y los documentos siempre perfectos."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MC</div>
+        <div>
+          <div class="testi-name">Marie Charpentier</div>
+          <div class="testi-role">Chef ejecutiva · Bistrot Soleil, París</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Los contratos anuales con precio fijo nos cambiaron la vida. Ya no dependemos de la volatilidad del mercado spot. Planificamos mejor y nuestros márgenes son más predecibles."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">CR</div>
+        <div>
+          <div class="testi-name">Carlos Ribeiro</div>
+          <div class="testi-role">Gerente comercial · Tropicana Ibérica, Madrid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contacto">
+  <h2>¿Listo para importar lo mejor del trópico?</h2>
+  <p>Deja tu correo y un especialista te contactará en menos de 24 horas con una propuesta personalizada.</p>
+  <div class="cta-form">
+    <input type="email" class="cta-input" placeholder="tu@empresa.eu">
+    <button class="cta-submit">Solicitar cotización →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">AuraPiña</div>
+      <p class="footer-tagline">Importación directa de piñas tropicales certificadas de Latinoamérica para distribuidores, retailers y restauradores europeos.</p>
+      <div class="footer-flags" style="margin-top: 1.25rem;">🇪🇺 🇨🇷 🇨🇴 🇩🇴</div>
+    </div>
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <a href="#">MD2 Gold Extra Sweet</a>
+      <a href="#">Perolera Orgánica</a>
+      <a href="#">Caribeña Jumbo</a>
+      <a href="#">Productos procesados</a>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Certificaciones</a>
+      <a href="#">Productores aliados</a>
+      <a href="#">Sostenibilidad</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="#">info@aurapiña.eu</a>
+      <a href="#">+31 20 123 4567</a>
+      <a href="#">Rotterdam, Países Bajos</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AuraPiña B.V. · Todos los derechos reservados</span>
+    <span>Privacidad · Términos · Cookies</span>
+  </div>
+</footer>
+
+</body>
+</html>
